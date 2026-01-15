@@ -11,7 +11,6 @@ import src
 from src import constants as C
 from src import visualisation as vis
 
-_LOGFILE = f"data/logs/{'.'.join(Path(__file__).with_suffix('.log').parts[-2:])}"
 _FILE_IN = "data/statistics/regions_cds_proportions.tsv"
 _PNG = "data/plots/regions/regions_cds_proportions.png"
 _SVG = "data/plots/regions/regions_cds_proportions.svg"
