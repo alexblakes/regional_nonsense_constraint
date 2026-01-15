@@ -14,7 +14,20 @@ FILE_OUT_BED = "data/interim/nmd_regions_color.bed"
 # %%
 def main():
     constraint = pd.read_csv(
-        FILE_CONSTRAINT, sep="\t", usecols=["enst", "region", "constraint"]
+        FILE_CONSTRAINT,
+        sep="\t",
+        usecols=[
+            "enst",
+            "region",
+            "constraint",
+            "n_obs",
+            "n_exp",
+            "oe",
+            "oe_ci_hi",
+            "p",
+            "fdr_p",
+            "syn_p",
+        ],
     ).check.head()
 
     return (
