@@ -2,6 +2,7 @@
 .ipynb_checkpoints
 .virtual_documents
 .vscode
+.gitattributes
 *__pycache__*
 
 # Private files or directories
@@ -14,3 +15,6 @@ src/paralogs
 data/source_data
 
 # Explicitly include
+# pixi environments
+.pixi/*
+!.pixi/config.toml

@@ -6,7 +6,6 @@ import sys
 
 import pandas as pd
 import pandas_checks as pdc
-from sklego import pandas_utils
 
 pdc.set_format(precision=4, use_emojis=False)
 
@@ -106,10 +105,6 @@ root_logger = setup_logger(name="")
 # Note that by default, it has no handlers. `setup_logger()` should be called after the
 # `if __name__ == "__main__":` clause in each module.
 logger = setup_logger()
-
-log_step = pandas_utils.log_step(
-    time_taken=False, shape_delta=False, print_fn=logger.info, display_args=False
-)
 
 def flatten_columns(df):
     df.columns = ["_".join(str(x) for x in tuple) for tuple in df.columns.to_flat_index()]

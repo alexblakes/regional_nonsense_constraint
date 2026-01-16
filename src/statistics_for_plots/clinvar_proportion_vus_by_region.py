@@ -1,20 +1,19 @@
 """Find the proportion of VUS PTVs per region."""
 
-
-
+# %%
 import pandas as pd
 from statsmodels.stats import proportion
 
 import src
 from src import statistics_for_plots as sp
 
-_LOGFILE = f"data/logs/{'.'.join(Path(__file__).with_suffix('.log').parts[-2:])}"
 _FILE_IN = "data/interim/clinvar_variants_vep_tidy.tsv"
 _FILE_OUT = "data/statistics/clinvar_vus_by_region.tsv"
 
 logger = src.logger
 
 
+# %%
 def read_clinvar_variants(path=_FILE_IN):
     logger.info("Reading ClinVar data")
     return pd.read_csv(
@@ -43,6 +42,7 @@ def get_proportion_vus_per_region(df):
             n_variants=("acmg", "count"),
             n_vus=("acmg", lambda x: sum([y == "VUS" for y in x])),
         )
+        .check.head()
         .assign(proportion_vus=lambda x: x.n_vus / x.n_variants)
         .assign(ci_lo=lambda x: proportion.proportion_confint(x.n_vus, x.n_variants)[0])
         .assign(err=lambda x: x.proportion_vus - x.ci_lo)  # The error is symmetrical
