@@ -11,5 +11,6 @@ src/scratch
 src/gene_enrichment
 src/gwas
 src/paralogs
+data/source_data
 
 # Explicitly include
